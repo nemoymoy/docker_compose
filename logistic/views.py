@@ -1,9 +1,13 @@
+from django.http import HttpResponse
 from rest_framework.viewsets import ModelViewSet
-from logistic.models import Product, Stock
-from logistic.serializers import ProductSerializer, StockSerializer
 from rest_framework.filters import SearchFilter
 from django_filters.rest_framework import DjangoFilterBackend
 
+from logistic.models import Product, Stock
+from logistic.serializers import ProductSerializer, StockSerializer
+
+def home_view(request):
+    return HttpResponse('Hello Netology!')
 
 class ProductViewSet(ModelViewSet):
     queryset = Product.objects.all()

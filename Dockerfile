@@ -1,10 +1,20 @@
-FROM python:3.13.5-alpine
+# Устанавливаем рабочую директорию внутри контейнера
+WORKDIR /app
 
-COPY ./requirements.txt ./requirements.txt
-RUN pip3 install -r requirements.txt
+# Копируем файл с зависимостями
+COPY requirements.txt .
 
+# Устанавливаем зависимости
+RUN pip install -r requirements.txt
+
+# Копируем остальные файлы проекта
 COPY . .
 
-EXPOSE 8000
+# Применяем миграции
+RUN python manage.py migrate
 
-CMD ["python3", "manage.py", "runserver", "0.0.0.0:8000"]
+# Указываем порт, который будет использовать приложение
+EXPOSE 5000
+
+# Команда для запуска сервера
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "stocks_products.wsgi"]
